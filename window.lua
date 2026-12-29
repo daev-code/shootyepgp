@@ -527,7 +527,7 @@ function ns.CreateMinimapButton()
   icon:SetAllPoints()
   icon:SetTexture("Interface\\PetitionFrame\\GuildCharter-Icon")
   b.icon = icon
-  b:SetPoint("CENTER", Minimap, "LEFT", 0, 0) -- the old default place; OldLayout moves it into its drawer
+  b:SetPoint("CENTER", Minimap, "LEFT", 0, 0) -- the old default place
   b:RegisterForClicks("LeftButtonUp", "RightButtonUp")
   b:SetScript("OnClick", function(_, button)
     local ctrl, alt, shift, officer = IsControlKeyDown(), IsAltKeyDown(), IsShiftKeyDown(), ns.CanEdit()

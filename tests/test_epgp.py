@@ -1,7 +1,7 @@
 """Runs the real 1.12 shootyepgp 3.60 and the Forever port side by side (simulated game, Lua 5.1)."""
 import sys, pathlib, hashlib, random, re, subprocess
 import lupa.lua51 as lupa
-ROOT = pathlib.Path(__file__).resolve().parents[1]; new_dir = ROOT / "shootyepgp"
+ROOT = pathlib.Path(__file__).resolve().parents[1]; new_dir = ROOT
 def old_file(path):
     """A file of the untouched 1.12 addon, from the commit this version started from."""
     r = subprocess.run(["git", "-C", str(ROOT), "show", "c7f6fc75c14ddd64d1d84a3b4ca803a2b70c0ba9:" + path], capture_output=True)
@@ -191,9 +191,9 @@ for rank in ("Guild Master", "Raider", "Member", "Ny i skallet", "Officer Alt", 
 run('''roster = { {"Dorn","Raider","Paladin","{500:200}"}, {"Boss","Guild Master","Mage","{900:300}"}, {"Zed","Member","Warrior","[Raider]{400:100}"}, {"Low","Alt","Mage","{Boss}{50:100}"} }
 fire("ADDON_LOADED", "shootyepgp"); fire("PLAYER_LOGIN"); fire("GUILD_ROSTER_UPDATE"); advance(10)''')
 check("prefix", g.prefix, S.VARS.prefix)
-check("login messages", list(g.sent.values()), ["SEPGP_PREFIX|VERSION;3.60;3|GUILD"])
+check("login messages", list(g.sent.values()), ["SEPGP_PREFIX|VERSION;3.60-forever.1;3|GUILD"])
 S._versionString = "3.60"; O.execute("printed = nil; guild={{name='Dorn',note=''}}")
-S.addonComms(S, "SEPGP_PREFIX", "VERSION;3.60;3", "GUILD", "Dorn")
+S.addonComms(S, "SEPGP_PREFIX", "VERSION;3.60-forever.1;3", "GUILD", "Dorn")
 check("old addon does not nag", O.eval("printed"), None)
 check("settings kept", (g.sepgp_decay, g.sepgp_discount, g.sepgp_progress, g.sepgp_main), (0.8, 0.1, "T1", "Dorn"))
 check("channel", g.sepgp_reservechannel, "TestGuildReserves")

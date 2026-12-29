@@ -4,9 +4,9 @@
 ## Notes: EPGP standings, item prices and bids. Forever edition: reads the guild's points, never writes them.
 ## Author: Roadblock
 ## X-Credits: shooty, Qcat(zhCN), DRepetsky (rank priority), bdot89 fork
-## X-Website: https://github.com/Road-block/shootyepgp/releases/latest
 ## X-Category: Guild
-## Version: 3.60
+## Version: 3.60-forever.1
+## X-Website: https://github.com/daev-code/shootyepgp
 ## AllowLoadGameType: camelot
 ## SavedVariables: sepgp_saychannel, sepgp_groupbyclass, sepgp_groupbyarmor, sepgp_groupbyrole, sepgp_raidonly, sepgp_dbver, sepgp_window
 ## SavedVariablesPerCharacter: sepgp_main, sepgp_log, sepgp_looted, sepgp_decay, sepgp_minep, sepgp_reservechannel, sepgp_progress, sepgp_discount, sepgp_altspool, sepgp_altpercent, sepgp_autoloot, sepgp_autoloot_quality, sepgp_autoloot_target, sepgp_announce_off, sepgp_announce_quality, sepgp_announce_bind

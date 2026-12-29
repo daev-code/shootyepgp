@@ -4,7 +4,8 @@
 local ADDON, ns = ...
 local L, P, Secret, Short = ns.L, ns.Points, ns.Secret, ns.Short
 
-local VERSION, MAJOR = "3.60", 3 -- what 1.12 clients compare against; do not raise without a real new version
+local VERSION, MAJOR = "3.60", 3 -- the 1.12 version this one follows
+local OURS = "3.60-forever.1" -- told to other players. The 1.12 version doesn't see it as newer, so it asks nobody to update; test that when changing it
 local PREFIX = "SEPGP_PREFIX"
 local MIN_LEVEL, MAX_LOG, AFK_SECONDS = 55, 500, 60
 local PROGRESS = { "T1", "T2", "T2.5", "T3", "T3.5" }
@@ -652,7 +653,7 @@ local function LateStart() -- guild name and channels are known a few seconds af
   sepgp_reservechannel = sepgp_reservechannel or "Reserves"
   ns.UpdateRoster()
   -- The guild leader's 1.12 addon answers this with the guild's current settings.
-  C_ChatInfo.SendAddonMessage(PREFIX, string.format("VERSION;%s;%d", VERSION, MAJOR), "GUILD")
+  C_ChatInfo.SendAddonMessage(PREFIX, string.format("VERSION;%s;%d", OURS, MAJOR), "GUILD")
   if not sepgp_main or sepgp_main == "" then Print("Set your main character in the Options tab to take part in reserve checks.") end
   Refresh()
 end
