@@ -1,3 +1,12 @@
+# shootyepgp, Forever edition
+
+Follows shootyepgp 3.60 for WoW 1.12: same note format, addon messages, prices (`prices.lua` is the same file) and rank priority.
+It reads the guild's points and never writes them. Awards, GP, decay, rank overrides, import and reset are done on the 1.12 client.
+
+The original README follows.
+
+---
+
 # shootyepgp
 Guild Helper addon for EPGP loot system in WoW (1.12)
 

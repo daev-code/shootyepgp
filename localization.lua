@@ -1,4 +1,5 @@
-local L = AceLibrary("AceLocale-2.2"):new("shootyepgp")
+local _, ns = ... -- Forever port: only this line and the loader changed
+local L = ns.L
 
 L:RegisterTranslations("enUS", function() return {
   --["Term"] = true, -- Example
