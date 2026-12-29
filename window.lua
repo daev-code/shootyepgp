@@ -21,15 +21,16 @@ local function Text(parent, size)
 end
 
 -- Tooltips wait half a second and can be switched off in the Options tab.
-local function Tip(frame, getText)
+local function Tip(frame, getText, instant) -- instant: without the wait, for the minimap button
   frame:HookScript("OnEnter", function(self)
-    self.tipWait = C_Timer.NewTimer(0.5, function()
+    local function show()
       local text = not sepgp_window.hidetips and getText(self)
       if not text or not self:IsMouseOver() then return end
       GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
       if string.find(text, "^item:") then GameTooltip:SetHyperlink(text) else GameTooltip:SetText(text, 0.9, 0.9, 0.9, 1, true) end
       GameTooltip:Show()
-    end)
+    end
+    if instant then show() else self.tipWait = C_Timer.NewTimer(0.5, show) end
   end)
   frame:HookScript("OnLeave", function(self)
     if self.tipWait then self.tipWait:Cancel() self.tipWait = nil end
@@ -538,7 +539,7 @@ function ns.CreateMinimapButton()
     elseif officer and alt then ns.Toggle("Bids")
     else ns.Toggle("Standings") end
   end)
-  Tip(b, function() return "|cff9664c8shootyepgp|r\nClick: standings\nRight-click: options" end)
+  Tip(b, function() return "|cff9664c8shootyepgp|r\nClick: standings\nRight-click: options" end, true)
 end
 
 SLASH_SHOOTYEPGP1, SLASH_SHOOTYEPGP2, SLASH_SHOOTYEPGP3 = "/shooty", "/sepgp", "/shootyepgp"
