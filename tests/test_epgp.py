@@ -128,7 +128,7 @@ local optional = { alt = 1, ctrl = 1, shift = 1, target = 1, asked = 1, given = 
 setmetatable(_G, { __index = function(_, k) if optional[k] or tostring(k):find("^sepgp_") then return nil end error("undefined global " .. tostring(k), 2) end })
 ''')
 known = N.eval("function(e) KNOWN[e] = true end")
-for e in re.search(r"^\[events\]\n(.*)", read(ROOT / "tests/client_names.txt"), re.M | re.S)[1].split(): known(e)
+for e in re.search(r"^\[events\]\r?\n(.*)", read(ROOT / "tests/client_names.txt"), re.M | re.S)[1].split(): known(e)
 load = N.eval("function(s, n, ...) local f, e = loadstring(s, n); if not f then error(e, 0) end; return f(...) end")
 ns = N.table()
 files = [l.strip() for l in read(new_dir / "shootyepgp.toc").splitlines() if l.strip() and not l.startswith("#")]
