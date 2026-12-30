@@ -13,8 +13,8 @@ The guild has to keep its points in officer notes, in shootyepgp's format.
 | Authors | Roadblock, with the prices of gralle1981's version. The original is https://github.com/Road-block/shootyepgp |
 | Licence | none stated in the source repo; the original is MIT |
 
-This isn't the authors' version but, at least for now, a quick fix of it. If you want to contribute, please consider
-the original first: see [CONTRIBUTING.md](CONTRIBUTING.md). Problems with our changes belong here, not with the authors.
+This isn't the authors' version but, at least for now, a quick fix of it. The authors aren't responsible for our
+changes. To contribute, please go to the original: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## What we changed
 
